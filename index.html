@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>墨韵象棋 · 中国象棋</title>
+  <meta name="description" content="墨韵象棋：中国风中国象棋网页游戏，支持四档难度人机对战、本地双人对战、名局与杀法打谱研习、悔棋与锦囊提示。" />
+  <meta name="theme-color" content="#1e120d" />
+  <meta property="og:title" content="墨韵象棋 · 中国象棋" />
+  <meta property="og:description" content="中国风中国象棋网页游戏，支持人机对战、双人对战、名局与杀法打谱研习。" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script defer src="js/constants.js"></script>
+  <script defer src="js/sound.js"></script>
+  <script defer src="js/engine.js"></script>
+  <script defer src="js/notation.js"></script>
+  <script defer src="js/ai.js"></script>
+  <script defer src="js/manuals.js"></script>
+  <script defer src="js/board-ui.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 顶部栏 -->
+    <header class="top-bar">
+      <div class="brand">
+        <span class="seal-badge" aria-hidden="true">弈</span>
+        <div class="brand-text">
+          <h1 class="brand-title">墨韵象棋</h1>
+          <span class="brand-subtitle">楚河汉界 · 雅室对弈</span>
+        </div>
+      </div>
+
+      <nav class="mode-tabs" role="tablist" aria-label="对局模式">
+        <button type="button" class="mode-tab active" data-mode="ai" role="tab" aria-selected="true">人机对战</button>
+        <button type="button" class="mode-tab" data-mode="pvp" role="tab" aria-selected="false">双人对战</button>
+        <button type="button" class="mode-tab" data-mode="manual" role="tab" aria-selected="false">打谱研习</button>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="btn-eval-toggle" class="icon-btn active" title="显示/隐藏局势评估条">局势条</button>
+        <button type="button" id="btn-sound" class="icon-btn" title="开启/静音音效">音效：开</button>
+        <button type="button" id="btn-rules" class="icon-btn" title="查看行棋规则与快捷键">棋规</button>
+      </div>
+    </header>
+
+    <!-- 主内容区 -->
+    <main class="main-layout">
+      <!-- 左侧：局势条 + 棋盘 + 双方信息栏 -->
+      <section class="board-column">
+        <div class="board-workspace">
+          <!-- 局势评估条 -->
+          <div class="eval-bar-wrap" id="eval-bar-wrap" title="红黑双方局势评估">
+            <div class="eval-bar-track">
+              <div class="eval-bar-black" id="eval-bar-black" style="height: 50%"></div>
+              <div class="eval-bar-midline"></div>
+            </div>
+            <span class="eval-score-tag" id="eval-score-tag">均势</span>
+          </div>
+
+          <div class="board-stack">
+            <!-- 上方棋手栏 -->
+            <div class="player-bar" id="top-player-bar">
+              <div class="player-identity">
+                <span class="side-seal black" id="top-player-seal">黑</span>
+                <div>
+                  <div class="player-name" id="top-player-name">电脑（中级）</div>
+                  <div class="player-meta" id="top-player-meta">等待落子</div>
+                </div>
+              </div>
+              <div class="captured-tray" id="top-captured" aria-label="上方吃子"></div>
+            </div>
+
+            <!-- 棋盘舞台 -->
+            <div id="chessboard-container"></div>
+
+            <!-- 下方棋手栏 -->
+            <div class="player-bar active-turn" id="bottom-player-bar">
+              <div class="player-identity">
+                <span class="side-seal red" id="bottom-player-seal">红</span>
+                <div>
+                  <div class="player-name" id="bottom-player-name">执红玩家</div>
+                  <div class="player-meta" id="bottom-player-meta">轮到走棋</div>
+                </div>
+              </div>
+              <div class="captured-tray" id="bottom-captured" aria-label="下方吃子"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 右侧：控制面板 + 棋谱 -->
+      <aside class="side-panel">
+        <!-- 当前局势提示条 -->
+        <div class="status-scroll-card">
+          <div class="status-row">
+            <span class="turn-pill red" id="turn-pill">红方走棋</span>
+            <span class="round-pill" id="round-pill">第 1 回合</span>
+          </div>
+          <div class="hint-banner hidden" id="hint-banner">
+            <span class="hint-tag">锦囊提示</span>
+            <span class="hint-text" id="hint-text"></span>
+          </div>
+        </div>
+
+        <!-- 人机对战设置卡 -->
+        <section class="panel-card" id="panel-ai">
+          <div class="card-header">
+            <h2 class="card-title">对弈设置</h2>
+            <span class="ai-thinking-badge hidden" id="ai-thinking-badge">电脑思索中…</span>
+          </div>
+          <div class="setting-group">
+            <label class="setting-label">难度档位</label>
+            <div class="segmented-group" id="difficulty-group">
+              <button type="button" class="seg-btn" data-diff="beginner">入门</button>
+              <button type="button" class="seg-btn" data-diff="easy">初级</button>
+              <button type="button" class="seg-btn active" data-diff="medium">中级</button>
+              <button type="button" class="seg-btn" data-diff="hard">高手</button>
+            </div>
+          </div>
+          <div class="setting-group">
+            <label class="setting-label">我方执子</label>
+            <div class="segmented-group" id="player-side-group">
+              <button type="button" class="seg-btn active" data-side="r">执红先手</button>
+              <button type="button" class="seg-btn" data-side="b">执黑后手</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 双人对战信息卡 -->
+        <section class="panel-card hidden" id="panel-pvp">
+          <div class="card-header">
+            <h2 class="card-title">同屏双人对弈</h2>
+            <span class="badge-tag">本地切磋</span>
+          </div>
+          <p class="panel-desc">红黑双方轮流在同一棋盘落子，支持悔棋、锦囊提示与棋盘翻转，无需联网即可酣畅对局。</p>
+        </section>
+
+        <!-- 打谱研习卡 -->
+        <section class="panel-card hidden" id="panel-manual">
+          <div class="card-header">
+            <h2 class="card-title">名谱研习</h2>
+            <div class="manual-header-btns">
+              <button type="button" class="mini-btn" id="btn-free-manual">自由打谱</button>
+              <button type="button" class="mini-btn" id="btn-import-export">导入/导出</button>
+            </div>
+          </div>
+
+          <div class="manual-select-row">
+            <select id="manual-select" class="ink-select" aria-label="选择棋谱"></select>
+            <button type="button" class="mini-btn danger hidden" id="btn-delete-manual" title="删除当前自建棋谱">删</button>
+          </div>
+
+          <div class="manual-transport">
+            <button type="button" class="trans-btn" id="btn-step-start" title="回到开局">|&lt;</button>
+            <button type="button" class="trans-btn" id="btn-step-prev" title="上一步 (←)">&lt;</button>
+            <button type="button" class="trans-btn primary" id="btn-auto-play" title="自动播放/暂停">▶ 演播</button>
+            <button type="button" class="trans-btn" id="btn-step-next" title="下一步 (→)">&gt;</button>
+            <button type="button" class="trans-btn" id="btn-step-end" title="跳至终局">&gt;|</button>
+            <select id="autoplay-speed" class="speed-select" title="演播速度">
+              <option value="1600">慢速</option>
+              <option value="1000" selected>中速</option>
+              <option value="550">快速</option>
+            </select>
+          </div>
+
+          <div class="variation-banner hidden" id="variation-banner">
+            <span>变着试下中（不覆盖原谱）</span>
+            <button type="button" class="mini-btn" id="btn-exit-variation">返回主谱</button>
+          </div>
+
+          <div class="commentary-box">
+            <div class="commentary-label">招法评注</div>
+            <p class="commentary-text" id="commentary-text">选择名局或杀法残局，可逐步推演并在棋盘上直接试下变着。</p>
+          </div>
+        </section>
+
+        <!-- 常用对局操作栏 -->
+        <section class="panel-card toolbar-card">
+          <div class="action-grid">
+            <button type="button" class="action-btn" id="btn-undo" title="悔棋 (Ctrl+Z)">
+              <span class="btn-icon">↩</span><span>悔棋</span>
+            </button>
+            <button type="button" class="action-btn gold" id="btn-hint" title="高手指点一招 (H)">
+              <span class="btn-icon">✦</span><span>提示</span>
+            </button>
+            <button type="button" class="action-btn" id="btn-flip" title="翻转棋盘视角 (F)">
+              <span class="btn-icon">⇅</span><span>翻转</span>
+            </button>
+            <button type="button" class="action-btn" id="btn-restart" title="重新开始对局">
+              <span class="btn-icon">↻</span><span>重开</span>
+            </button>
+            <button type="button" class="action-btn" id="btn-resign" title="认输结束本局">
+              <span class="btn-icon">⚑</span><span>认输</span>
+            </button>
+            <button type="button" class="action-btn" id="btn-save-manual" title="保存当前着法到我的棋谱">
+              <span class="btn-icon">▤</span><span>存谱</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- 棋谱记录表 -->
+        <section class="panel-card history-card">
+          <div class="card-header">
+            <h2 class="card-title">棋谱记录</h2>
+            <button type="button" class="mini-btn" id="btn-open-export">复制/导出</button>
+          </div>
+          <div class="move-list-scroll" id="move-list-scroll">
+            <table class="move-table">
+              <thead>
+                <tr>
+                  <th>回合</th>
+                  <th>红方</th>
+                  <th>黑方</th>
+                </tr>
+              </thead>
+              <tbody id="move-table-body"></tbody>
+            </table>
+            <div class="empty-history" id="empty-history">尚未落子，请红方先行</div>
+          </div>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <!-- 胜负弹窗 -->
+  <div class="modal-backdrop hidden" id="gameover-modal" role="dialog" aria-modal="true">
+    <div class="modal-card scroll-modal">
+      <div class="modal-seal" id="gameover-seal">胜</div>
+      <h3 class="modal-title" id="gameover-title">红方胜</h3>
+      <p class="modal-subtitle" id="gameover-reason">绝杀（将死）</p>
+      <p class="modal-stats" id="gameover-stats"></p>
+      <div class="modal-actions">
+        <button type="button" class="modal-btn primary" id="btn-gameover-rematch">再来一局</button>
+        <button type="button" class="modal-btn" id="btn-gameover-review">转入打谱复盘</button>
+        <button type="button" class="modal-btn ghost" id="btn-gameover-close">观摩终局</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 导入 / 导出棋谱弹窗 -->
+  <div class="modal-backdrop hidden" id="io-modal" role="dialog" aria-modal="true">
+    <div class="modal-card wide-modal">
+      <div class="modal-header-row">
+        <h3 class="modal-title-sm">棋谱导入与导出</h3>
+        <button type="button" class="close-x" id="btn-io-close" aria-label="关闭">✕</button>
+      </div>
+      <div class="io-tabs">
+        <button type="button" class="io-tab active" data-iotab="export">导出当前谱</button>
+        <button type="button" class="io-tab" data-iotab="import">导入新棋谱</button>
+      </div>
+
+      <div id="io-export-pane">
+        <div class="io-field">
+          <label>当前局面 FEN</label>
+          <div class="copy-row">
+            <input type="text" id="export-fen-input" readonly />
+            <button type="button" class="mini-btn" data-copy="export-fen-input">复制</button>
+          </div>
+        </div>
+        <div class="io-field">
+          <label>中文纵线棋谱</label>
+          <textarea id="export-chinese-text" rows="4" readonly></textarea>
+          <div class="io-row-end">
+            <button type="button" class="mini-btn" data-copy="export-chinese-text">复制中文谱</button>
+          </div>
+        </div>
+        <div class="io-field">
+          <label>ICCS 坐标着法序列</label>
+          <textarea id="export-iccs-text" rows="2" readonly></textarea>
+          <div class="io-row-end">
+            <button type="button" class="mini-btn" data-copy="export-iccs-text">复制 ICCS</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="io-import-pane" class="hidden">
+        <div class="io-field">
+          <label>棋谱名称（可选）</label>
+          <input type="text" id="import-title-input" placeholder="例如：自习残局谱" />
+        </div>
+        <div class="io-field">
+          <label>起始局面 FEN（留空则使用标准开局）</label>
+          <input type="text" id="import-fen-input" placeholder="留空表示标准开局局面" />
+        </div>
+        <div class="io-field">
+          <label>着法序列（支持中文谱如“炮二平五 马8进7”或 ICCS 如“h2e2 h9g7”）</label>
+          <textarea id="import-moves-input" rows="4" placeholder="1. 炮二平五 马8进7 2. 马二进三 车9平8 ..."></textarea>
+        </div>
+        <div class="io-error hidden" id="import-error"></div>
+        <div class="modal-actions">
+          <button type="button" class="modal-btn primary" id="btn-do-import">载入到打谱研习</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 规则与快捷键弹窗 -->
+  <div class="modal-backdrop hidden" id="rules-modal" role="dialog" aria-modal="true">
+    <div class="modal-card wide-modal">
+      <div class="modal-header-row">
+        <h3 class="modal-title-sm">中国象棋规则与快捷键</h3>
+        <button type="button" class="close-x" id="btn-rules-close" aria-label="关闭">✕</button>
+      </div>
+      <div class="rules-content">
+        <ul>
+          <li><strong>将（帥）</strong>：九宫内直走一格；双方将帅不得在无子阻隔的同一直线上照面（飞将违例）。</li>
+          <li><strong>士（仕）</strong>：九宫内斜走一格；<strong>象（相）</strong>：走“田”字且不能过河，中心有子为“塞象眼”。</li>
+          <li><strong>车（俥）</strong>：横竖直走不限格；<strong>炮（砲）</strong>：不吃子同车，吃子须隔一子（炮架）。</li>
+          <li><strong>马（傌）</strong>：走“日”字，直行邻格有子为“蹩马腿”；<strong>兵（卒）</strong>：过河前只能向前，过河后可前、左、右走一格。</li>
+          <li><strong>胜负判定</strong>：将死对方或使对方无合法着法（困毙）均判胜；长将不变判负。</li>
+        </ul>
+        <div class="shortcut-bar">
+          <span><kbd>Ctrl+Z</kbd> 悔棋</span>
+          <span><kbd>H</kbd> 提示一招</span>
+          <span><kbd>F</kbd> 翻转棋盘</span>
+          <span><kbd>←</kbd> / <kbd>→</kbd> 打谱步进</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

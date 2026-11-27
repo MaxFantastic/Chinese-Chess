@@ -1,0 +1,17 @@
+{
+  "name": "墨韵象棋 · 中国象棋",
+  "short_name": "墨韵象棋",
+  "description": "中国风中国象棋网页游戏，支持四档难度人机对战、本地双人对战与打谱研习。",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#1e120d",
+  "background_color": "#1e120d",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

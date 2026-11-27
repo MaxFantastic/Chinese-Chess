@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="sealBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c92a22" />
+      <stop offset="100%" stop-color="#87140f" />
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="12" fill="url(#sealBg)" stroke="#e5b869" stroke-width="3" />
+  <rect x="9" y="9" width="46" height="46" rx="8" fill="none" stroke="rgba(255,240,210,0.45)" stroke-width="1.2" />
+  <text x="32" y="44" text-anchor="middle" fill="#fff4dd" font-family="STKaiti, KaiTi, Songti SC, SimSun, Georgia, serif" font-size="36" font-weight="700">弈</text>
+</svg>

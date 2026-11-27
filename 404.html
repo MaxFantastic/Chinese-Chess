@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>墨韵象棋 · 页面未寻得</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <style>
+    :root {
+      --font-serif: "STKaiti", "KaiTi", "FangSong", "Noto Serif SC", "Songti SC", "SimSun", Georgia, serif;
+      --font-sans: "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background:
+        radial-gradient(circle at 30% 20%, rgba(201, 151, 62, 0.1), transparent 45%),
+        linear-gradient(145deg, #21140f 0%, #170d09 60%, #24150f 100%);
+      font-family: var(--font-sans);
+      color: #251912;
+    }
+    .card {
+      max-width: 440px;
+      width: 100%;
+      padding: 34px 28px;
+      text-align: center;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #faf0dc 0%, #eedbb7 100%);
+      border: 2px solid #8c5933;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5);
+    }
+    .seal {
+      width: 60px;
+      height: 60px;
+      margin: 0 auto 14px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, #c92a22, #87140f);
+      border: 2px solid #e5b869;
+      color: #fff4dd;
+      font-family: var(--font-serif);
+      font-size: 34px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-family: var(--font-serif);
+      font-size: 28px;
+      color: #3a2011;
+      letter-spacing: 2px;
+    }
+    p {
+      margin: 0 0 22px;
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: #6a5343;
+    }
+    .back-btn {
+      display: inline-block;
+      padding: 10px 24px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #b82922, #8b1b15);
+      color: #fff6e6;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      border: 1px solid #e5b869;
+      box-shadow: 0 4px 12px rgba(168, 32, 26, 0.35);
+    }
+    .back-btn:hover {
+      filter: brightness(1.06);
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="seal" aria-hidden="true">弈</div>
+    <h1>棋局未寻得（404）</h1>
+    <p>此方寸之间并无棋盘，请返回楚河汉界主案继续雅室对弈。</p>
+    <a class="back-btn" href="./">返回墨韵象棋</a>
+  </main>
+</body>
+</html>
