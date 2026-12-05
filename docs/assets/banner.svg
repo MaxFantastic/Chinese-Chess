@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 360" width="1280" height="360" role="img" aria-label="墨韵象棋 · 中国象棋 Banner">
+  <defs>
+    <linearGradient id="bg-chess" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#190E0A"/>
+      <stop offset="55%" stop-color="#281610"/>
+      <stop offset="100%" stop-color="#1A0F0B"/>
+    </linearGradient>
+    <radialGradient id="glow-gold" cx="76%" cy="50%" r="44%">
+      <stop offset="0%" stop-color="#D99B4E" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#D99B4E" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="wood-piece" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#F6E3BE"/>
+      <stop offset="75%" stop-color="#DFBE86"/>
+      <stop offset="100%" stop-color="#B98A48"/>
+    </radialGradient>
+    <radialGradient id="ebony-piece" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#3B2922"/>
+      <stop offset="75%" stop-color="#211510"/>
+      <stop offset="100%" stop-color="#120A07"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1280" height="360" rx="20" fill="url(#bg-chess)"/>
+  <rect width="1280" height="360" rx="20" fill="url(#glow-gold)"/>
+  <rect x="1.5" y="1.5" width="1277" height="357" rx="19" fill="none" stroke="#4D3122" stroke-width="2"/>
+
+  <!-- Subtle Ornamental Double Border -->
+  <rect x="16" y="16" width="1248" height="328" rx="14" fill="none" stroke="#D99B4E" stroke-opacity="0.22" stroke-width="1"/>
+
+  <!-- Left Content -->
+  <g transform="translate(74, 62)">
+    <rect x="0" y="0" width="256" height="28" rx="14" fill="#321C14" stroke="#8C5D32" stroke-width="1"/>
+    <text x="128" y="19" text-anchor="middle" fill="#F2C88B" font-family="'Segoe UI', 'Microsoft YaHei UI', 'PingFang SC', sans-serif" font-size="12" font-weight="600" letter-spacing="1.2">ZERO-BUILD · GITHUB PAGES READY</text>
+
+    <text x="0" y="96" fill="#FBF2DF" font-family="'Microsoft YaHei UI', 'PingFang SC', 'KaiTi', serif, sans-serif" font-size="60" font-weight="800" letter-spacing="2">墨韵象棋</text>
+    <text x="2" y="138" fill="#D4B58D" font-family="'Segoe UI', 'Microsoft YaHei UI', sans-serif" font-size="21" font-weight="500">纯原生静态网页中国象棋 · 四档 Alpha-Beta AI · 名局打谱研习</text>
+
+    <g transform="translate(0, 174)">
+      <rect x="0" y="0" width="142" height="34" rx="8" fill="#2E1A12" stroke="#C83E2B" stroke-opacity="0.7"/>
+      <text x="71" y="22" text-anchor="middle" fill="#FCA5A5" font-family="'Microsoft YaHei UI', sans-serif" font-size="13" font-weight="600">四档人机 + 局势条</text>
+
+      <rect x="154" y="0" width="142" height="34" rx="8" fill="#2E1A12" stroke="#D99B4E" stroke-opacity="0.6"/>
+      <text x="225" y="22" text-anchor="middle" fill="#FDE68A" font-family="'Microsoft YaHei UI', sans-serif" font-size="13" font-weight="600">8 套名局 / 杀法残局</text>
+
+      <rect x="308" y="0" width="154" height="34" rx="8" fill="#2E1A12" stroke="#8C5D32" stroke-opacity="0.7"/>
+      <text x="385" y="22" text-anchor="middle" fill="#E7D2B3" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="600">FEN / 纵线谱 / ICCS</text>
+    </g>
+  </g>
+
+  <!-- Right Board Grid & Chess Pieces -->
+  <g transform="translate(778, 40)">
+    <!-- Board Plate -->
+    <rect x="0" y="0" width="430" height="280" rx="14" fill="#23140E" stroke="#6E472B" stroke-width="1.5"/>
+    <!-- Grid Lines -->
+    <g stroke="#B8844A" stroke-opacity="0.38" stroke-width="1.2">
+      <line x1="40" y1="36" x2="390" y2="36"/>
+      <line x1="40" y1="80" x2="390" y2="80"/>
+      <line x1="40" y1="124" x2="390" y2="124"/>
+      <line x1="40" y1="156" x2="390" y2="156"/>
+      <line x1="40" y1="200" x2="390" y2="200"/>
+      <line x1="40" y1="244" x2="390" y2="244"/>
+      <line x1="40" y1="36" x2="40" y2="244"/>
+      <line x1="127" y1="36" x2="127" y2="124"/>
+      <line x1="127" y1="156" x2="127" y2="244"/>
+      <line x1="215" y1="36" x2="215" y2="124"/>
+      <line x1="215" y1="156" x2="215" y2="244"/>
+      <line x1="303" y1="36" x2="303" y2="124"/>
+      <line x1="303" y1="156" x2="303" y2="244"/>
+      <line x1="390" y1="36" x2="390" y2="244"/>
+      <!-- Nine-Palace Diagonals -->
+      <line x1="171" y1="36" x2="259" y2="80"/>
+      <line x1="259" y1="36" x2="171" y2="80"/>
+      <line x1="171" y1="200" x2="259" y2="244"/>
+      <line x1="259" y1="200" x2="171" y2="244"/>
+    </g>
+
+    <!-- River Label -->
+    <text x="128" y="146" text-anchor="middle" fill="#C99962" fill-opacity="0.7" font-family="'KaiTi', 'Microsoft YaHei UI', serif" font-size="17" font-weight="700" letter-spacing="4">楚 河</text>
+    <text x="302" y="146" text-anchor="middle" fill="#C99962" fill-opacity="0.7" font-family="'KaiTi', 'Microsoft YaHei UI', serif" font-size="17" font-weight="700" letter-spacing="4">汉 界</text>
+
+    <!-- Red Piece: 帥 -->
+    <g transform="translate(136, 200)">
+      <circle cx="0" cy="4" r="44" fill="#0D0705" opacity="0.5"/>
+      <circle cx="0" cy="0" r="44" fill="url(#wood-piece)" stroke="#9C6A34" stroke-width="2.5"/>
+      <circle cx="0" cy="0" r="36" fill="none" stroke="#C83E2B" stroke-width="2"/>
+      <text x="0" y="13" text-anchor="middle" fill="#B91C1C" font-family="'KaiTi', 'Microsoft YaHei UI', serif" font-size="40" font-weight="900">帥</text>
+    </g>
+
+    <!-- Black Piece: 將 -->
+    <g transform="translate(294, 82)">
+      <circle cx="0" cy="4" r="44" fill="#0D0705" opacity="0.55"/>
+      <circle cx="0" cy="0" r="44" fill="url(#ebony-piece)" stroke="#D99B4E" stroke-width="2.2"/>
+      <circle cx="0" cy="0" r="36" fill="none" stroke="#D99B4E" stroke-opacity="0.75" stroke-width="1.8"/>
+      <text x="0" y="13" text-anchor="middle" fill="#F2C88B" font-family="'KaiTi', 'Microsoft YaHei UI', serif" font-size="40" font-weight="900">將</text>
+    </g>
+  </g>
+</svg>
